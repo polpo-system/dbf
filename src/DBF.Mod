@@ -134,7 +134,7 @@ MODULE DBF; (* ejz  *)
  		Files.Read(R.R, ch);
  		IF ch = " " THEN
 	 		R.thisRecord := Files.Pos(R.R)-1; R.res := Done
-	 	ELSIF ch = CHR(27) THEN
+	 	ELSIF ch = "*" THEN
 	 		R.res := RecordDeleted
 	 	ELSE
 	 		R.res := CorruptedFile
