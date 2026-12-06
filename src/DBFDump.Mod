@@ -14,7 +14,7 @@ or content of the system and (b) requested to provide all conversions
 of the source code to another platform with the name OBERON. *)
 
 MODULE DBFDump; (* ejz  *)
-	IMPORT Files, DBF, Reals, Strings, Texts, Oberon;
+	IMPORT Files, DBF, Strings, Texts, Oberon;
 
 	VAR
 		W: Texts.Writer;
@@ -72,21 +72,9 @@ MODULE DBFDump; (* ejz  *)
 														ELSE
 															Texts.WriteString(W, "FALSE")
 														END
-										|DBF.Numeric: value.numeric := value.numeric+0.5*Reals.Ten(-field.digits);
-														Strings.RealToStr(value.numeric, value.character);
-														j := 0;
-														WHILE (value.character[j] # 0X) & (value.character[j] # ".") DO
-															INC(j)
-														END;
-														IF value.character[j] = "." THEN
-															IF field.digits <= 0 THEN
-																value.character[j] := 0X
-															ELSE
-																INC(j);
-																value.character[j+field.digits] := 0X
-															END
-														END;
-														Texts.WriteString(W, value.character)
+										|DBF.Numeric: j := 0;
+														WHILE value.character[j] = " " DO INC(j) END;
+														WHILE value.character[j] # 0X DO Texts.Write(W, value.character[j]); INC(j) END
 									ELSE (* Character *)
 										Texts.WriteString(W, value.character)
 									END
