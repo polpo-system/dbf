@@ -66,7 +66,7 @@ MODULE DBFDump; (* ejz  *)
 								DBF.Read(R, field, value);
 								IF R.res = DBF.Done THEN
 									CASE field.type OF
-										DBF.Date: Texts.WriteDate(W, 0, value.date)
+										DBF.Date: IF value.character[0] # " " THEN Texts.WriteDate(W, 0, value.date) END
 										|DBF.Logical: IF value.logical THEN
 															Texts.WriteString(W, "TRUE")
 														ELSE
