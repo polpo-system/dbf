@@ -157,9 +157,10 @@ MODULE DBF; (* ejz  *)
 
 	PROCEDURE ToLogical(VAR R: Reader; VAR value: FieldValue);
 	BEGIN
-		IF value.character = "T" THEN
+		IF (value.character = "T") OR (value.character = "t") OR (value.character = "Y") OR (value.character = "y") THEN
 			value.logical := TRUE
-		ELSIF value.character = "F" THEN
+		ELSIF (value.character = "F") OR (value.character = "f") OR (value.character = "N") OR (value.character = "n")
+				OR (value.character = "?") OR (value.character = " ") THEN
 			value.logical := FALSE
 		ELSE
 			R.res := CorruptedFile
